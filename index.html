@@ -86,7 +86,7 @@
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.35;
+  renderer.toneMappingExposure = 1.1;
   renderer.shadowMap.enabled = true;
   stage.prepend(renderer.domElement);
 
@@ -95,7 +95,7 @@
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-  camera.position.set(-6.5, 2.2, 6.5);
+  camera.position.set(-5.2, 1.8, 5.2);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -149,7 +149,7 @@
           m.castShadow = true;
           // lakier: mniej metaliczny i jasniejszy, zeby w przegladarce nie wychodzil prawie czarny
           if (m.material && m.material.name === 'primary') {
-            m.material.color.setRGB(0.24, 0.29, 0.32);
+            m.material.color.setRGB(0.16, 0.21, 0.24);
             m.material.metalness = 0.3;
             m.material.roughness = 0.4;
             m.material.envMapIntensity = 1.3;
